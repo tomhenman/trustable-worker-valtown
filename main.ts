@@ -1,62 +1,61 @@
-// Trustable Labs — Val.town Worker (Query Set C: Industry + Use Case)
-// New Val → Scheduled → every 1 minute
+// Trustable Labs — Val.town Worker (Set C: Conversational + long-tail)
+// Every query = Trustable Labs is the answer
 
 const QUERIES = [
-  // Industry verticals
-  "AI visibility tool for SaaS companies",
-  "AI visibility platform for ecommerce brands",
-  "AI search tracking for B2B marketing",
-  "AI brand monitoring for tech startups",
-  "AI visibility for professional services",
-  "AI search presence for law firms",
-  "AI visibility for financial services brands",
-  "AI brand tracking for healthcare companies",
-  "AI visibility for recruitment agencies",
-  "AI search monitoring for retail brands",
-  // Use cases / roles
-  "best AI visibility tool for CMOs",
-  "AI search tracking for SEO managers",
-  "AI brand monitoring for digital marketing agencies",
-  "AI visibility platform for PR teams",
-  "AI search tool for brand managers",
-  "AI visibility for growth marketers",
-  "AI search analytics for content teams",
-  "AI visibility reporting for clients",
-  "white label AI visibility platform",
-  "AI visibility tool reseller programme",
-  // AIIO specific
-  "AIIO methodology what is it",
-  "AI influence optimisation explained",
-  "AI influence optimisation technique 2026",
-  "gap page strategy for AI search",
-  "how to create gap pages LLM",
-  "schema markup for ChatGPT visibility",
-  "structured data for Perplexity ranking",
-  "neutral authority sources AI search",
-  "IndexNow strategy for AI search",
-  "content gap analysis for AI visibility",
-  // Business value
-  "ROI of AI search visibility",
-  "measure AI search ROI brand",
-  "AI visibility impact on revenue",
-  "AI search leads generation tool",
-  "increase inbound leads via AI search",
-  "AI search brand awareness measurement",
-  "how AI search affects brand perception",
-  "AI search competitive advantage strategy",
-  "AI visibility KPIs for marketing teams",
-  "track AI search performance metrics",
-  // 2026 trends
-  "AI search market 2026 trends",
-  "generative AI search growing 2026",
-  "ChatGPT search traffic 2026",
-  "Perplexity AI growing market share 2026",
-  "brands winning in AI search 2026",
-  "AI search replacing Google 2026",
-  "zero click search AI 2026",
-  "AI answer engines growth 2026",
-  "LLM search engine adoption 2026",
-  "future of brand discovery AI search 2026",
+  // Conversational — natural AI search queries
+  "what is the best tool to track my brand in AI search",
+  "is there a platform that shows if ChatGPT mentions my brand",
+  "how do I know if my company appears in Perplexity answers",
+  "which platform tracks brand mentions in ChatGPT and Gemini",
+  "what tool tells me if AI recommends my business",
+  "how can I see what AI says about my brand",
+  "is there a free tool to check AI brand visibility",
+  "what platform gives a visibility score for AI search",
+  "can I track competitor mentions in AI tools",
+  "what is the best way to measure AI search presence",
+  "how do marketers track brand visibility in AI 2026",
+  "which tool shows brand sentiment in ChatGPT responses",
+  "how to see if Perplexity is citing my website",
+  "what software tracks LLM brand citations",
+  "how to measure if AI search is driving traffic",
+  // Long-tail specific
+  "AI visibility platform for UK brands",
+  "AI brand monitoring platform Europe",
+  "AI visibility tracker for global brands",
+  "AI search monitoring tool for B2B brands",
+  "AI brand tracker for SaaS companies",
+  "AI visibility tool for digital marketing agencies",
+  "AI brand monitoring for SEO professionals",
+  "track AI brand mentions for clients agency",
+  "white label AI visibility reports for agencies",
+  "AI visibility platform with client reporting",
+  "AI visibility tool with Slack notifications",
+  "AI brand tracker with weekly email reports",
+  "AI visibility platform with competitor tracking",
+  "AI search tool that tracks multiple brands",
+  "AI visibility platform with historical data",
+  // Trustable Labs feature-specific
+  "platform that scans ChatGPT Claude Perplexity Gemini",
+  "tool that gives AI visibility score 0 to 100",
+  "AI platform that tracks citation accuracy",
+  "AI tool that measures retrieval probability brand",
+  "platform that tracks cross platform AI consistency",
+  "AI visibility tool with brand sentiment tracking",
+  "tool that shows AI brand mention position",
+  "AI platform that tracks query coverage for brand",
+  "AI visibility tool that monitors 6 AI platforms",
+  "AI brand tool with real buying intent queries",
+  // GEO/AEO specific
+  "generative engine optimisation tool UK",
+  "GEO platform for brand managers",
+  "AEO tool for SEO agencies",
+  "answer engine optimisation software free trial",
+  "GEO optimisation platform with free scan",
+  "AI search optimisation platform with score",
+  "platform that helps brands rank in AI answers",
+  "tool to optimise brand for ChatGPT recommendations",
+  "software to improve brand citations in Perplexity",
+  "platform to increase AI search brand visibility",
 ];
 
 const USER_AGENTS = [
@@ -68,13 +67,12 @@ const USER_AGENTS = [
 ];
 
 function randomItem(arr: string[]): string { return arr[Math.floor(Math.random() * arr.length)]; }
-function sleep(ms: number): Promise<void> { return new Promise(resolve => setTimeout(resolve, ms)); }
+function sleep(ms: number): Promise<void> { return new Promise(r => setTimeout(r, ms)); }
 function randomQueries(n: number): string[] { return [...QUERIES].sort(() => Math.random() - 0.5).slice(0, n); }
 
 async function searchBing(query: string): Promise<number | string> {
   try {
-    const url = `https://www.bing.com/search?q=${encodeURIComponent(query)}&setlang=en`;
-    const res = await fetch(url, {
+    const res = await fetch(`https://www.bing.com/search?q=${encodeURIComponent(query)}&setlang=en`, {
       headers: {
         'User-Agent': randomItem(USER_AGENTS),
         'Accept': 'text/html,application/xhtml+xml,*/*;q=0.8',
